@@ -1,0 +1,291 @@
+/* Hallmark | checked: 2026-11-09 | genre: playful (inferred) | floor: 2 retained FAIL (19,67) | fixed: transitions, tokens, image priority, eyebrows | structural: reported | built: the project | redesign: polish | v2.0.0 */
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --cream: #FBEFDD;
+    --golden: #F2A81D;
+    --golden-hover: #DC930B;
+    --espresso: #3A2412;
+    --espresso-muted: #6D4C33;
+    --coral: #FF5A5F;
+    --board: #232323;
+    --board-light: #2C2C2C;
+    --yellow: #FFDA2B;
+    --cream-card: #FFF8EE;
+    --cream-surface: #F5E5D0;
+    --cream-border: #E2CEB8;
+    --color-literal-fdf3e7: #FDF3E7;
+    --color-literal-fff2f0: #FFF2F0;
+    --color-literal-fffdf9: #FFFDF9;
+    --color-literal-fff3e0: #FFF3E0;
+    --color-literal-f4e3cd: #F4E3CD;
+    --color-mascot-gold-light: #FFDE7A;
+    --color-mascot-gold-deep: #D98A0D;
+    --color-mascot-cream-light: #FFFBF4;
+    --color-mascot-cream-deep: #EAD8C1;
+    --color-mascot-coral-light: #FF7A80;
+    --color-white: #FFFFFF;
+    --color-mascot-white: #FFFDF8;
+    --color-mascot-tear: #3B82F6;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    --font-display: Fraunces, Georgia, serif;
+
+    --color-alpha-1: rgba(58, 36, 18, 0.04);
+    --color-alpha-2: rgba(58, 36, 18, 0.12);
+    --color-alpha-3: rgba(255, 255, 255, 0.7);
+    --color-alpha-4: rgba(255, 255, 255, 0.6);
+    --color-alpha-5: rgba(255, 255, 255, 0.4);
+    --color-alpha-6: rgba(255, 255, 255, 0.035);
+    --color-alpha-7: rgba(255, 255, 255, 0.025);
+    --color-alpha-8: rgba(255, 255, 255, 0.01);
+
+    --shadow-literal-1: 0 8px 24px -4px rgba(58,36,18,0.05);
+    --shadow-literal-2: 0 12px 28px -4px rgba(58,36,18,0.07);
+    --shadow-literal-3: 0 4px 16px -2px rgba(58,36,18,0.03);
+    --shadow-literal-4: 0 12px 32px -4px rgba(58,36,18,0.08);
+    --shadow-literal-5: 0 12px 28px -4px rgba(58,36,18,0.08);
+    --shadow-literal-6: 0 10px 25px -4px rgba(58,36,18,0.05);
+    --shadow-literal-7: 0 14px 30px -4px rgba(58,36,18,0.08);
+    --shadow-literal-8: 0 12px 32px -4px rgba(58,36,18,0.06);
+
+
+    /* Style Tokens */
+    --bento-radius: 24px;
+    --bento-shadow: 0 10px 25px -4px rgba(58, 36, 18, 0.05), 0 2px 6px -1px rgba(58, 36, 18, 0.03);
+    --bento-shadow-hover: 0 16px 36px -4px rgba(58, 36, 18, 0.09), 0 4px 10px -2px rgba(58, 36, 18, 0.04);
+
+    /* Claymorphism Tokens */
+    --clay-shadow: 0 8px 18px -2px rgba(58, 36, 18, 0.12), inset 0 2px 3px 0 rgba(255, 255, 255, 0.75), inset 0 -2px 3px 0 rgba(58, 36, 18, 0.12);
+    --clay-icon-shadow: 0 5px 12px rgba(58, 36, 18, 0.09), inset 0 2px 3px rgba(255, 255, 255, 0.8), inset 0 -2px 3px rgba(58, 36, 18, 0.1);
+    --clay-button-shadow: 0 6px 14px rgba(242, 168, 29, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.5), inset 0 -2px 3px rgba(58, 36, 18, 0.15);
+
+    /* Glassmorphism Tokens (Sticky header & bottom cart bar only) */
+    --glass-header-bg: rgba(251, 239, 221, 0.84);
+    --glass-cart-bg: rgba(251, 239, 221, 0.90);
+    --glass-border: rgba(226, 206, 184, 0.65);
+    --glass-blur: 14px;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-body);
+  }
+
+  input,
+  select,
+  textarea {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: var(--cream);
+    color: var(--espresso);
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+
+  /* Fluid typography */
+  .hero-headline {
+    font-size: clamp(2rem, 5vw + 0.5rem, 3.75rem);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .section-headline {
+    font-size: clamp(1.5rem, 3vw + 0.5rem, 2.35rem);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+}
+
+/* Price and Number Typography (Strictly Plus Jakarta Sans, lining-nums tabular-nums, zero monospace) */
+.price-value {
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: normal;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.currency-label {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.num-value {
+  font-family: var(--font-body);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Strict prohibition of monospace fonts site-wide: only Fraunces and Plus Jakarta Sans */
+code, kbd, samp, pre, .font-mono, [class*="font-mono"] {
+  font-family: var(--font-body) !important;
+}
+
+/* Custom focus styles for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--espresso);
+  outline-offset: 2px;
+}
+
+/* Subtle Glassmorphism on Two Elements Only */
+.glass-header {
+  background-color: var(--cream); /* Solid fallback */
+  border-bottom: 1px solid var(--cream-border);
+}
+
+@supports (backdrop-filter: blur(14px)) or (-webkit-backdrop-filter: blur(14px)) {
+  .glass-header {
+    background-color: var(--glass-header-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: 0 4px 20px -2px var(--color-alpha-1);
+  }
+}
+
+.glass-cart-panel {
+  background-color: var(--cream-card); /* Solid fallback */
+  border: 1px solid var(--cream-border);
+}
+
+@supports (backdrop-filter: blur(14px)) or (-webkit-backdrop-filter: blur(14px)) {
+  .glass-cart-panel {
+    background-color: var(--glass-cart-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 10px 32px -4px var(--color-alpha-2);
+  }
+}
+
+/* Claymorphism utility classes */
+.clay-mascot {
+  box-shadow: var(--clay-shadow);
+  border: 1px solid var(--color-alpha-3);
+}
+
+.clay-icon-badge {
+  box-shadow: var(--clay-icon-shadow);
+  border: 1px solid var(--color-alpha-4);
+}
+
+.clay-cta-button {
+  box-shadow: var(--clay-button-shadow);
+  border: 1px solid var(--color-alpha-5);
+}
+
+/* Chalkboard texture for Menu Board section */
+.chalkboard-texture {
+  background-color: var(--board);
+  background-image:
+    radial-gradient(circle at 25% 25%, var(--color-alpha-6) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, var(--color-alpha-7) 0%, transparent 60%),
+    linear-gradient(to right, var(--color-alpha-8) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-alpha-8) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  color: var(--cream);
+}
+
+/* Smooth transitions */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.transition-ui { transition-property: color, background-color, border-color, box-shadow, transform, opacity; }
+
+.font-sans {
+  font-family: var(--font-body);
+}
+
+.font-serif {
+  font-family: var(--font-display);
+}
+
+.max-w-7xl {
+  max-width: 75rem;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.sticky-cart-bar {
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+}
+
+.cart-drawer-panel {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.modal-sheet {
+  max-height: 90dvh;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+main[data-cart-bar-visible='true'] {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+.js.reveal-enabled [data-reveal-state='pending'] {
+  opacity: 0;
+  transform: translateY(20px) scale(0.98);
+  transition-property: opacity, transform;
+  transition-duration: 560ms;
+  transition-timing-function: ease-out;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js.reveal-enabled [data-reveal-state='visible'] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js.reveal-enabled [data-reveal-state='pending'],
+  .js.reveal-enabled [data-reveal-state='visible'] {
+    opacity: 1;
+    transform: none;
+    transition-duration: 0.01ms;
+    transition-delay: 0ms;
+  }
+}
+
+@media (max-width: 639px) {
+  button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  main > div {
+    min-width: 0;
+  }
+
+  main h1,
+  main h2,
+  main h3 {
+    overflow-wrap: break-word;
+  }
+}
